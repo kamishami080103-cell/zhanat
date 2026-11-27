@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Тест: Конституционное право Республики Казахстан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2ff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Верхняя шапка */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-score {
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-host-link {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-host-link:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Основной контейнер */
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 22px 18px;
+    }
+
+    /* Экран входа для игроков */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--text-main);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: 0.15s ease;
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Сетка выбора из 10 аватарок */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .avatar-btn {
+      padding: 10px 4px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: 0.15s ease;
+    }
+
+    .avatar-btn .av-emoji {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .avatar-btn .av-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .avatar-btn.selected {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+    }
+
+    .avatar-btn.selected .av-label {
+      color: var(--primary);
+    }
+
+    /* Карточка предпросмотра игрока: аватарка сверху, имя внизу */
+    .player-preview-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .player-preview-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.14);
+      margin-bottom: 8px;
+    }
+
+    .player-preview-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 18px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Прогресс и таймер вопроса */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .question-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: var(--bg-soft);
+      color: var(--primary);
+      transition: 0.2s ease;
+    }
+
+    .timer-pill.warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+      transition: width 0.25s linear, background 0.25s ease;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    /* Варианты ответов */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected-wait {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+      color: var(--primary);
+    }
+
+    .option-btn.selected-wait .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    .option-btn.soft-dimmed {
+      opacity: 0.78;
+    }
+
+    /* Статус раунда (ожидание / результат / автопереход) */
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-banner.waiting {
+      background: var(--bg-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .feedback-banner.fail {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .feedback-banner.timeout {
+      background: var(--warning-bg);
+      color: #78350f;
+    }
+
+    /* Финальный экран и пьедестал Топ-5 */
+    .result-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .result-score-box {
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .result-score-val {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .result-score-sub {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .podium-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .podium-item.rank-1 {
+      background: #fef9c3;
+      border-color: #facc15;
+    }
+
+    .podium-item.rank-2 {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .podium-item.rank-3 {
+      background: #ffedd5;
+      border-color: #fdba74;
+    }
+
+    .podium-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .podium-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .podium-pts {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Панель ведущего */
+    .host-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .host-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .answer-key-list {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: #f8fafc;
+      font-size: 0.86rem;
+    }
+
+    .answer-key-row {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .answer-key-row:last-child {
+      border-bottom: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* Модальное окно ввода кода ведущего */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .avatar-grid {
+        gap: 6px;
+      }
+      .avatar-btn {
+        padding: 8px 2px;
+      }
+      .avatar-btn .av-emoji {
+        font-size: 1.45rem;
+      }
+      .avatar-btn .av-label {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Верхняя панель -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🇰🇿</div>
+      <span>Конституционное право РК</span>
+    </div>
+    <div class="topbar-actions">
+      <div id="hdrScore" class="badge-score hidden">0 б.</div>
+      <button id="btnOpenHost" class="btn-host-link" type="button">Ведущий</button>
+    </div>
+  </header>
+
+    <main class="container">
+    <!-- 1. ЭКРАН ВХОДА ДЛЯ ИГРОКОВ -->
+    <section id="screenStart" class="card">
+      <div class="hero-header">
+        <span class="hero-tag">Онлайн-тестирование · 10 сек на вопрос</span>
+        <h1 class="hero-title">Конституционное право Республики Казахстан</h1>
+        <p class="hero-subtitle">Введите своё имя, выберите аватарку и войдите в зал ожидания</p>
+      </div>
+
+      <div>
+        <div class="form-group">
+          <label for="playerNameInput">Ваше имя и фамилия</label>
+          <input id="playerNameInput" class="input-field" type="text" maxlength="28" placeholder="Например: Айгерим Серикова" />
+        </div>
+
+        <div class="form-group">
+          <label>Выберите аватарку (10 видов)</label>
+          <div class="avatar-grid" id="avatarGrid">
+            <button type="button" class="avatar-btn selected" data-icon="🎓" onclick="selectAvatar('🎓', this)"><span class="av-emoji">🎓</span><span class="av-label">Студент</span></button>
+            <button type="button" class="avatar-btn" data-icon="🦁" onclick="selectAvatar('🦁', this)"><span class="av-emoji">🦁</span><span class="av-label">Лев</span></button>
+            <button type="button" class="avatar-btn" data-icon="🦅" onclick="selectAvatar('🦅', this)"><span class="av-emoji">🦅</span><span class="av-label">Беркут</span></button>
+            <button type="button" class="avatar-btn" data-icon="🐺" onclick="selectAvatar('🐺', this)"><span class="av-emoji">🐺</span><span class="av-label">Волк</span></button>
+            <button type="button" class="avatar-btn" data-icon="🦊" onclick="selectAvatar('🦊', this)"><span class="av-emoji">🦊</span><span class="av-label">Лиса</span></button>
+            <button type="button" class="avatar-btn" data-icon="🐯" onclick="selectAvatar('🐯', this)"><span class="av-emoji">🐯</span><span class="av-label">Тигр</span></button>
+            <button type="button" class="avatar-btn" data-icon="🐼" onclick="selectAvatar('🐼', this)"><span class="av-emoji">🐼</span><span class="av-label">Панда</span></button>
+            <button type="button" class="avatar-btn" data-icon="🦉" onclick="selectAvatar('🦉', this)"><span class="av-emoji">🦉</span><span class="av-label">Сова</span></button>
+            <button type="button" class="avatar-btn" data-icon="🚀" onclick="selectAvatar('🚀', this)"><span class="av-emoji">🚀</span><span class="av-label">Ракета</span></button>
+            <button type="button" class="avatar-btn" data-icon="👑" onclick="selectAvatar('👑', this)"><span class="av-emoji">👑</span><span class="av-label">Корона</span></button>
+          </div>
+        </div>
+
+        <!-- Карточка предпросмотра: аватарка сверху, имя человека внизу -->
+        <div class="player-preview-card">
+          <div class="player-preview-avatar" id="previewAvatarIcon">🎓</div>
+          <div class="player-preview-name" id="previewPlayerName">Ваше имя</div>
+        </div>
+
+        <button class="btn-primary" id="btnStartPlayer" type="button">Войти в зал ожидания</button>
+      </div>
+    </section>
+
+    <!-- 1.5 ЗАЛ ОЖИДАНИЯ (ЛОББИ ДО 20+ ЧЕЛОВЕК) -->
+    <section id="screenLobby" class="card hidden">
+      <div class="hero-header">
+        <span class="hero-tag" id="lobbyStatusBadge">Зал ожидания участников</span>
+        <h2 class="hero-title" id="lobbyPlayerGreeting">Вы в игре!</h2>
+        <p class="hero-subtitle" id="lobbySubtext">Ожидаем подключения минимум 20 участников и старта от ведущего...</p>
+      </div>
+
+      <div class="result-score-box" style="margin-bottom:16px;">
+        <div class="result-score-val" id="lobbyCountVal">1 / 20</div>
+        <div class="result-score-sub" id="lobbyCountSub">Подключилось участников (нужно минимум 20)</div>
+      </div>
+
+      <div class="section-title">
+        <span>👥 Участники в комнате</span>
+        <span id="lobbyTotalBadge" style="font-size:0.82rem;color:var(--primary);">1 чел.</span>
+      </div>
+      <div class="podium-list" id="lobbyPlayersList" style="max-height:240px;overflow-y:auto;"></div>
+
+      <button class="btn-secondary" id="btnLeaveLobby" type="button">← Выйти из зала ожидания</button>
+    </section>
+
+    <!-- 2. ЭКРАН ПРОХОЖДЕНИЯ ТЕСТА -->
+    <section id="screenQuiz" class="card hidden">
+      <div class="quiz-meta">
+        <span class="question-counter" id="quizCounter">Вопрос 1 из 100</span>
+        <span class="timer-pill" id="timerPill">⏱ 10 сек</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="timerBar"></div>
+      </div>
+
+      <h2 class="question-text" id="questionText">Текст вопроса</h2>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div id="feedbackBanner" class="feedback-banner hidden">
+        <span id="feedbackText"></span>
+      </div>
+    </section>
+
+    <!-- 3. ЭКРАН РЕЗУЛЬТАТОВ И ТОП-5 -->
+    <section id="screenResult" class="card hidden">
+      <div class="result-header">
+        <span class="hero-tag">Тест завершён</span>
+        <h2 class="hero-title" id="resultPlayerTitle">Отличный результат!</h2>
+      </div>
+
+      <div class="result-score-box">
+        <div class="result-score-val" id="resultScoreVal">0 баллов</div>
+        <div class="result-score-sub" id="resultAccuracy">Правильных ответов: 0 из 100</div>
+      </div>
+
+      <div class="section-title">
+        <span>🏆 Топ-5 лучших участников</span>
+      </div>
+      <div class="podium-list" id="top5List"></div>
+
+      <button class="btn-primary" id="btnPlayAgain" type="button">Следующий участник</button>
+    </section>
+
+    <!-- 4. ПАНЕЛЬ ВЕДУЩЕГО -->
+    <section id="screenHost" class="card hidden">
+      <div class="hero-header">
+        <span class="hero-tag">Панель ведущего</span>
+        <h2 class="hero-title">Управление тестом и рейтинг</h2>
+        <p class="hero-subtitle">Вы можете просматривать результаты участников, менять число вопросов и сверять ответы</p>
+      </div>
+
+      <div class="host-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="hostPlayersCount">0 / 20</div>
+          <div class="stat-lbl">Зашло в лобби</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="hostActiveCountLabel">100</div>
+          <div class="stat-lbl">Вопросов в тесте</div>
+        </div>
+      </div>
+
+      <!-- Запуск игры для всех участников из лобби -->
+      <div class="form-group" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <label style="color:var(--success);margin:0;">🚀 Запуск игры для участников</label>
+          <span id="cloudSyncBadge" style="font-size:0.75rem;font-weight:700;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#15803d;">🌐 Онлайн-комната</span>
+        </div>
+        <div id="hostLobbyReadyText" style="font-size:0.86rem;color:var(--text-main);margin-bottom:10px;">Ведущий может начать игру в любой момент (ориентир: 20 чел.)</div>
+        <div class="podium-list" id="hostLobbyPreviewList" style="max-height:160px;overflow-y:auto;margin-bottom:10px;"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn-primary" id="btnHostLaunchGame" type="button" style="background:var(--success);box-shadow:0 6px 16px rgba(22,163,74,0.25);">▶ Начать игру для всех</button>
+          <button class="btn-secondary" id="btnCopyShareLink" type="button" style="padding:10px 14px;font-size:0.86rem;">📋 Скопировать ссылку для участников</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="hostQuestionLimit">Количество вопросов для прохождения</label>
+        <select id="hostQuestionLimit" class="input-field">
+          <option value="10">10 вопросов (быстрый раунд ~2 мин)</option>
+          <option value="20">20 вопросов (~4 мин)</option>
+          <option value="50">50 вопросов (~11 мин)</option>
+          <option value="100" selected>Все 100 вопросов (полный тест)</option>
+        </select>
+      </div>
+
+      <div class="section-title">
+        <span>🏆 Общий рейтинг (Топ-5 и все участники)</span>
+      </div>
+      <div class="podium-list" id="hostLeaderboardList"></div>
+
+      <!-- Быстрое управление раундом для ведущего -->
+      <div id="hostLiveRoundBox" class="form-group" style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:12px;">
+        <label style="color:var(--primary);margin-bottom:6px;">⚡ Управление текущим раундом</label>
+        <div id="hostLiveRoundStatus" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:10px;">Сейчас активного раунда нет</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn-secondary" id="btnHostSkipTimer" type="button" style="padding:10px 12px;font-size:0.84rem;">⏩ Промотать вопрос</button>
+          <button class="btn-secondary" id="btnHostFinishNow" type="button" style="padding:10px 12px;font-size:0.84rem;color:var(--primary);">🏁 Завершить тест</button>
+        </div>
+      </div>
+
+      <div class="host-controls">
+        <button class="btn-secondary" id="btnHostToggleAnswers" type="button">📖 Показать / скрыть ключ всех 100 ответов</button>
+        <div id="hostAnswerKeyBlock" class="answer-key-list hidden"></div>
+        <button class="btn-secondary" id="btnHostResetScores" type="button" style="color: var(--danger);">🗑 Очистить таблицу результатов</button>
+        <button class="btn-primary" id="btnCloseHost" type="button">← Вернуться на экран входа игроков</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно проверки кода ведущего -->
+  <div id="hostAuthModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="font-size:2rem;margin-bottom:6px;">🔐</div>
+      <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">Доступ только для ведущего</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">Введите 6-значный код доступа ведущего</p>
+      <input id="hostCodeInput" class="input-field" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;font-size:1.3rem;letter-spacing:0.25em;font-weight:800;" />
+      <div class="modal-actions">
+        <button id="btnCancelHostAuth" class="btn-secondary" type="button">Отмена</button>
+        <button id="btnConfirmHostAuth" class="btn-primary" type="button" style="padding:13px 16px;font-size:0.95rem;">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const LETTERS = ["А", "Б", "В", "Г", "Д"];
+    const QUESTIONS = [
+      { q: "Что является основным источником конституционного права Республики Казахстан?", options: ["Гражданский кодекс", "Конституция Республики Казахстан", "Уголовный кодекс", "Трудовой кодекс", "Административный кодекс"], answer: 1 },
+      { q: "Как характеризуется Республика Казахстан согласно Конституции?", options: ["Монархическое, федеративное государство", "Демократическое, светское, правовое и социальное государство", "Теократическое государство", "Федеративная парламентская республика", "Военное государство"], answer: 1 },
+      { q: "Какова форма государственного устройства Казахстана?", options: ["Федерация", "Конфедерация", "Унитарное государство", "Автономная республика", "Монархия"], answer: 2 },
+      { q: "Какова форма правления Республики Казахстан?", options: ["Парламентская республика", "Президентская республика", "Конституционная монархия", "Абсолютная монархия", "Федеративная республика"], answer: 1 },
+      { q: "Что признаётся высшей ценностью государства?", options: ["Государственная собственность", "Политические партии", "Человек, его жизнь, права и свободы", "Государственные органы", "Экономическая система"], answer: 2 },
+      { q: "Кому принадлежит суверенитет в Республике Казахстан?", options: ["Правительству", "Президенту", "Народу", "Курултаю", "Конституционному Суду"], answer: 2 },
+      { q: "Как называется столица Республики Казахстан?", options: ["Алматы", "Шымкент", "Астана", "Караганда", "Актобе"], answer: 2 },
+      { q: "Какая денежная единица является национальной валютой Казахстана?", options: ["Рубль", "Доллар", "Юань", "Тенге", "Евро"], answer: 3 },
+      { q: "На каком языке установлен государственный статус в Казахстане?", options: ["Русский", "Английский", "Казахский", "Казахский и русский", "Все языки имеют одинаковый государственный статус"], answer: 2 },
+      { q: "Какой язык официально употребляется наряду с государственным в государственных организациях и органах местного самоуправления?", options: ["Английский", "Русский", "Китайский", "Французский", "Немецкий"], answer: 1 },
+      { q: "Какой принцип лежит в основе организации государственной власти?", options: ["Слияние всех ветвей власти", "Разделение государственной власти на ветви", "Подчинение всех органов судам", "Передача всей власти Правительству", "Отсутствие государственного контроля"], answer: 1 },
+      { q: "На какие три ветви подразделяется государственная власть?", options: ["Центральную, региональную и местную", "Законодательную, исполнительную и судебную", "Политическую, экономическую и социальную", "Президентскую, партийную и судебную", "Государственную, общественную и частную"], answer: 1 },
+      { q: "Какой документ обладает высшей юридической силой в Республике Казахстан?", options: ["Указ Президента", "Постановление Правительства", "Конституция", "Приказ министерства", "Решение акимата"], answer: 2 },
+      { q: "Когда была принята действующая Конституция Республики Казахстан?", options: ["30 августа 1995 года", "16 декабря 1991 года", "15 марта 2026 года", "1 июля 2026 года", "25 октября 1990 года"], answer: 2 },
+      { q: "Когда вступила в силу новая Конституция Республики Казахстан?", options: ["15 марта 2026 года", "30 августа 2025 года", "1 июля 2026 года", "16 декабря 2026 года", "1 января 2026 года"], answer: 2 },
+      { q: "Каким способом была принята новая Конституция РК?", options: ["Решением Правительства", "Указом Президента", "На республиканском референдуме", "Решением Верховного Суда", "Постановлением Курултая"], answer: 2 },
+      { q: "Какой характер носит Республика Казахстан в отношении религии?", options: ["Религиозное государство", "Светское государство", "Теократическое государство", "Государство с обязательной религией", "Конфессиональная монархия"], answer: 1 },
+      { q: "Что означает принцип верховенства Конституции?", options: ["Конституция применяется только к государственным служащим", "Все законы и иные нормативные акты должны соответствовать Конституции", "Конституция действует только во время выборов", "Конституция имеет силу только в столице", "Конституция применяется исключительно судами"], answer: 1 },
+      { q: "Что относится к государственным символам Казахстана?", options: ["Флаг, Герб и Гимн", "Флаг, валюта и Конституция", "Герб, гимн и национальная одежда", "Конституция, герб и тенге", "Флаг, язык и государственная печать"], answer: 0 },
+      { q: "Какой город является столицей Республики Казахстан?", options: ["Алматы", "Туркестан", "Астана", "Кызылорда", "Семей"], answer: 2 },
+      { q: "Кто признаётся носителем прав и свобод человека?", options: ["Только гражданин Казахстана", "Только совершеннолетний гражданин", "Каждый человек", "Только государственный служащий", "Только избиратель"], answer: 2 },
+      { q: "С какого момента человек обладает правоспособностью?", options: ["С момента достижения 16 лет", "С момента рождения", "С момента получения паспорта", "С момента окончания школы", "С момента достижения 18 лет"], answer: 1 },
+      { q: "Какой из перечисленных принципов относится к конституционным правам человека?", options: ["Равенство перед законом и судом", "Обязательное членство в партии", "Обязательное участие в выборах", "Обязательное получение высшего образования", "Обязательное трудоустройство"], answer: 0 },
+      { q: "Какое право относится к личным правам человека?", options: ["Право на участие в управлении государством", "Право на жизнь", "Право на предпринимательство", "Право на забастовку", "Право на социальное обеспечение"], answer: 1 },
+      { q: "Какое право относится к политическим правам граждан?", options: ["Право на отдых", "Право на медицинскую помощь", "Право участвовать в управлении делами государства", "Право на жилище", "Право на образование"], answer: 2 },
+      { q: "Какое право относится к социально-экономическим правам?", options: ["Право на свободу совести", "Право на труд", "Право на участие в выборах", "Право на неприкосновенность личности", "Право на гражданство"], answer: 1 },
+      { q: "Что гарантирует свобода слова?", options: ["Запрет на выражение мнения", "Возможность свободно выражать свои взгляды в установленных законом пределах", "Обязанность поддерживать государственную политику", "Запрет на распространение любой информации", "Право нарушать права других лиц"], answer: 1 },
+      { q: "Какой орган осуществляет правосудие в Республике Казахстан?", options: ["Прокуратура", "Правительство", "Суды", "Министерство юстиции", "Курултай"], answer: 2 },
+      { q: "Что означает презумпция невиновности?", options: ["Каждый подозреваемый автоматически виновен", "Обвиняемый обязан доказать свою невиновность", "Лицо считается невиновным, пока его виновность не будет доказана в установленном законом порядке", "Виновность устанавливает полиция", "Решение о виновности принимает общественность"], answer: 2 },
+      { q: "Какое право гарантирует защиту от произвольного вмешательства в личную жизнь?", options: ["Право на образование", "Право на неприкосновенность частной жизни", "Право на предпринимательство", "Право на участие в референдуме", "Право на отдых"], answer: 1 },
+      { q: "Что относится к конституционным обязанностям граждан?", options: ["Обязательное вступление в политическую партию", "Соблюдение Конституции и законов", "Обязательное участие в митингах", "Обязательное получение высшего образования", "Обязательное владение иностранным языком"], answer: 1 },
+      { q: "Какой принцип характеризует равенство граждан?", options: ["Различие прав по уровню дохода", "Равенство перед законом и судом", "Преимущество государственных служащих", "Различие прав по месту рождения", "Преимущество членов политических партий"], answer: 1 },
+      { q: "Какое право связано с защитой интеллектуальной деятельности?", options: ["Право на свободу передвижения", "Право на защиту интеллектуальной собственности", "Право на участие в выборах", "Право на жилище", "Право на медицинскую помощь"], answer: 1 },
+      { q: "Что подразумевает свобода совести?", options: ["Обязательное исповедание одной религии", "Право самостоятельно определять своё отношение к религии", "Запрет на религиозные убеждения", "Обязанность вступать в религиозные организации", "Запрет на изменение убеждений"], answer: 1 },
+      { q: "Какой документ подтверждает принадлежность лица к гражданству Казахстана?", options: ["Диплом", "Водительское удостоверение", "Документ, удостоверяющий личность и гражданство", "Трудовой договор", "Медицинская справка"], answer: 2 },
+      { q: "Что означает право на свободу передвижения?", options: ["Возможность передвигаться и выбирать место жительства в пределах закона", "Возможность не соблюдать государственные границы", "Право беспрепятственно въезжать в любое иностранное государство", "Отсутствие необходимости соблюдать миграционные правила", "Право не иметь постоянного места жительства"], answer: 0 },
+      { q: "Какое право обеспечивает возможность получения знаний и профессиональной подготовки?", options: ["Право на труд", "Право на образование", "Право на собственность", "Право на гражданство", "Право на свободу слова"], answer: 1 },
+      { q: "Что является обязанностью каждого в отношении природы?", options: ["Использовать природные ресурсы без ограничений", "Бережно относиться к природе и сохранять её", "Передавать все природные ресурсы частным лицам", "Не участвовать в экологических мероприятиях", "Игнорировать экологическое законодательство"], answer: 1 },
+      { q: "Какое право позволяет гражданам обращаться в государственные органы?", options: ["Право на обращение", "Право на забастовку", "Право на частную собственность", "Право на отдых", "Право на наследование"], answer: 0 },
+      { q: "Кто обязан соблюдать Конституцию и законодательство Республики Казахстан?", options: ["Только граждане Казахстана", "Только государственные служащие", "Все лица, находящиеся на территории Казахстана, в пределах применимых к ним требований закона", "Только иностранные граждане", "Только юридические лица"], answer: 2 },
+      { q: "Что такое гражданство?", options: ["Временное разрешение на проживание", "Устойчивая правовая связь человека с государством", "Право на трудоустройство", "Регистрация по месту жительства", "Принадлежность к определённой национальности"], answer: 1 },
+      { q: "Какой принцип характеризует гражданство Республики Казахстан?", options: ["Двойное гражданство является обязательным", "Гражданство зависит от места работы", "Признаётся единое гражданство Казахстана", "Гражданство предоставляется только по месту рождения", "Гражданство определяется национальностью"], answer: 2 },
+      { q: "Какой орган принимает решение о приёме в гражданство Республики Казахстан в предусмотренном законом порядке?", options: ["Акимат", "Президент Республики Казахстан", "Курултай", "Верховный Суд", "Министерство образования"], answer: 1 },
+      { q: "Что является одним из способов приобретения гражданства?", options: ["Натурализация", "Получение водительских прав", "Регистрация бизнеса", "Окончание университета", "Получение вида на жительство"], answer: 0 },
+      { q: "Что такое натурализация?", options: ["Автоматическая регистрация рождения", "Приобретение гражданства иностранцем по установленной процедуре", "Временное проживание в государстве", "Получение разрешения на работу", "Получение иностранного паспорта"], answer: 1 },
+      { q: "Какой документ регулирует основные положения о выборах в Казахстане?", options: ["Трудовой кодекс", "Конституционный закон «О выборах в Республике Казахстан»", "Гражданский кодекс", "Экологический кодекс", "Уголовно-процессуальный кодекс"], answer: 1 },
+      { q: "Какой принцип означает, что каждый избиратель имеет равные избирательные возможности?", options: ["Всеобщее избирательное право", "Равное избирательное право", "Косвенное избирательное право", "Назначаемое избирательное право", "Корпоративное избирательное право"], answer: 1 },
+      { q: "Что означает тайное голосование?", options: ["Результаты выборов не публикуются", "Избиратель не обязан сообщать, за кого он проголосовал", "Голосование проводится только государственными служащими", "Избиратель голосует от имени другого лица", "Голосование проводится без избирательных комиссий"], answer: 1 },
+      { q: "Что такое референдум?", options: ["Заседание Правительства", "Всенародное голосование по наиболее важным вопросам государственной жизни", "Судебное разбирательство", "Собрание политической партии", "Выборы акима"], answer: 1 },
+      { q: "Какой орган организует и обеспечивает проведение выборов и референдумов в Казахстане в пределах своей компетенции?", options: ["Центральная избирательная комиссия", "Министерство здравоохранения", "Верховный Суд", "Национальный Банк", "Генеральная прокуратура"], answer: 0 },
+      { q: "Кто является главой государства в Республике Казахстан?", options: ["Премьер-министр", "Председатель Курултая", "Президент", "Председатель Конституционного Суда", "Генеральный прокурор"], answer: 2 },
+      { q: "Какова основная конституционная роль Президента?", options: ["Руководство исключительно судебной властью", "Представление государства и обеспечение согласованного функционирования ветвей власти", "Управление исключительно местными органами", "Осуществление только законодательной власти", "Руководство политическими партиями"], answer: 1 },
+      { q: "На какой срок избирается Президент Республики Казахстан по действующей Конституции?", options: ["4 года", "5 лет", "6 лет", "7 лет", "8 лет"], answer: 3 },
+      { q: "Сколько раз одно и то же лицо может быть избрано Президентом согласно действующей Конституции?", options: ["Не более одного раза", "Не более двух раз", "Не более трёх раз", "Неограниченное количество раз", "Не более четырёх раз"], answer: 0 },
+      { q: "Каков минимальный возраст кандидата в Президенты Казахстана?", options: ["25 лет", "30 лет", "35 лет", "40 лет", "45 лет"], answer: 3 },
+      { q: "Какой уровень образования должен иметь кандидат в Президенты?", options: ["Среднее образование", "Среднее специальное образование", "Высшее образование", "Только юридическое образование", "Только экономическое образование"], answer: 2 },
+      { q: "Какой минимальный стаж работы на государственной службе или на выборных государственных должностях требуется кандидату в Президенты?", options: ["2 года", "3 года", "5 лет", "10 лет", "15 лет"], answer: 2 },
+      { q: "Какой период постоянного проживания в Казахстане требуется от кандидата в Президенты?", options: ["Последние 5 лет", "Последние 10 лет", "Последние 12 лет", "Последние 15 лет", "Последние 20 лет"], answer: 3 },
+      { q: "Каким способом избирается Президент Республики Казахстан?", options: ["Назначается Правительством", "Избирается Курултаем", "Избирается гражданами на основе всеобщего, равного и прямого избирательного права при тайном голосовании", "Назначается Верховным Судом", "Избирается политическими партиями"], answer: 2 },
+      { q: "Кто является Верховным Главнокомандующим Вооружёнными Силами Республики Казахстан?", options: ["Премьер-министр", "Министр обороны", "Президент", "Председатель Курултая", "Генеральный прокурор"], answer: 2 },
+      { q: "Какой государственный орган даёт согласие на назначение Вице-Президента?", options: ["Верховный Суд", "Курултай", "Правительство", "Центральная избирательная комиссия", "Генеральная прокуратура"], answer: 1 },
+      { q: "Кто назначает Вице-Президента Республики Казахстан?", options: ["Курултай", "Правительство", "Президент с согласия Курултая", "Верховный Суд", "Народное собрание путём прямых выборов"], answer: 2 },
+      { q: "Какой орган представляет кандидатуру Премьер-Министра на рассмотрение Курултая для получения согласия?", options: ["Конституционный Суд", "Президент", "Верховный Суд", "Центральная избирательная комиссия", "Генеральная прокуратура"], answer: 1 },
+      { q: "Какой документ является основанием для вступления Президента в должность?", options: ["Трудовой договор", "Присяга народу Казахстана", "Решение Правительства", "Диплом о высшем образовании", "Постановление Верховного Суда"], answer: 1 },
+      { q: "Какое полномочие принадлежит Президенту?", options: ["Осуществление правосудия", "Назначение выборов в Курултай", "Принятие судебных решений", "Утверждение приговоров", "Руководство всеми политическими партиями"], answer: 1 },
+      { q: "Что представляет собой Курултай Республики Казахстан?", options: ["Высший судебный орган", "Высший представительный орган, осуществляющий законодательную власть", "Орган местного самоуправления", "Центральный исполнительный орган", "Орган прокуратуры"], answer: 1 },
+      { q: "Сколько депутатов входит в состав Курултая согласно Конституции 2026 года?", options: ["98", "120", "130", "145", "150"], answer: 3 },
+      { q: "На какой срок избираются депутаты Курултая?", options: ["3 года", "4 года", "5 лет", "6 лет", "7 лет"], answer: 1 },
+      { q: "Каков минимальный возраст кандидата в депутаты Курултая?", options: ["18 лет", "21 год", "23 года", "25 лет", "30 лет"], answer: 3 },
+      { q: "Какой период постоянного проживания в Казахстане необходим кандидату в депутаты Курултая?", options: ["Последние 3 года", "Последние 5 лет", "Последние 7 лет", "Последние 10 лет", "Последние 15 лет"], answer: 3 },
+      { q: "По какой избирательной системе избираются депутаты Курултая?", options: ["Мажоритарной по одномандатным округам", "Пропорциональной по единому общенациональному избирательному округу", "Посредством назначения Президентом", "Посредством жеребьёвки", "Косвенным голосованием через акиматы"], answer: 1 },
+      { q: "Кто возглавляет Курултай?", options: ["Премьер-министр", "Президент", "Председатель Курултая", "Генеральный прокурор", "Председатель Верховного Суда"], answer: 2 },
+      { q: "Каким способом избирается Председатель Курултая?", options: ["Назначается Правительством", "Избирается депутатами Курултая тайным голосованием", "Назначается Верховным Судом", "Избирается населением страны напрямую", "Назначается Центральной избирательной комиссией"], answer: 1 },
+      { q: "Кто обладает правом законодательной инициативы согласно Конституции?", options: ["Только Президент", "Президент, депутаты Курултая, Правительство и Қазақстан Халық Кеңесі", "Только Правительство", "Только Верховный Суд", "Только политические партии"], answer: 1 },
+      { q: "Где реализуется право законодательной инициативы?", options: ["В Правительстве", "В Верховном Суде", "Исключительно в Курултае", "В местных акиматах", "В Центральной избирательной комиссии"], answer: 2 },
+      { q: "Какое решение принимает Курултай в рамках законодательной функции?", options: ["Выносит судебные приговоры", "Принимает законы и конституционные законы", "Назначает всех акимов", "Осуществляет прокурорский надзор", "Выдаёт паспорта гражданам"], answer: 1 },
+      { q: "Какой орган вправе распустить Курултай в предусмотренных Конституцией случаях?", options: ["Премьер-министр", "Президент", "Верховный Суд", "Генеральный прокурор", "Центральная избирательная комиссия"], answer: 1 },
+      { q: "Какое условие необходимо для принятия конституционного закона?", options: ["Простое большинство голосов от присутствующих депутатов", "Большинство не менее двух третей голосов от общего числа депутатов Курултая", "Единогласное решение всех депутатов", "Согласие только Президента", "Решение Правительства"], answer: 1 },
+      { q: "В какой срок Президент подписывает представленный Курултаем закон либо возвращает его для повторного обсуждения и голосования?", options: ["В течение 7 дней", "В течение 10 дней", "В течение одного месяца", "В течение трёх месяцев", "В течение шести месяцев"], answer: 2 },
+      { q: "Как осуществляется голосование депутатом Курултая?", options: ["Через доверенное лицо", "Лично", "Через политическую партию", "Через акимат", "Через Правительство"], answer: 1 },
+      { q: "Какую ветвь государственной власти осуществляет Правительство?", options: ["Законодательную", "Судебную", "Исполнительную", "Избирательную", "Контрольную"], answer: 2 },
+      { q: "Кто возглавляет Правительство Республики Казахстан?", options: ["Президент", "Премьер-министр", "Председатель Курултая", "Генеральный прокурор", "Председатель Конституционного Суда"], answer: 1 },
+      { q: "Кто образует Правительство Республики Казахстан?", options: ["Курултай", "Президент", "Верховный Суд", "Центральная избирательная комиссия", "Генеральная прокуратура"], answer: 1 },
+      { q: "Перед кем Правительство несёт ответственность согласно Конституции?", options: ["Только перед Верховным Судом", "Только перед акиматами", "Перед Президентом и Курултаем", "Только перед политическими партиями", "Только перед Центральной избирательной комиссией"], answer: 2 },
+      { q: "Какой орган обеспечивает проведение единой государственной политики в соответствующих сферах управления?", options: ["Правительство", "Конституционный Суд", "Центральная избирательная комиссия", "Верховный Суд", "Курултай"], answer: 0 },
+      { q: "Кто назначает Премьер-Министра Республики Казахстан?", options: ["Председатель Курултая", "Президент с согласия Курултая", "Верховный Суд", "Народ путём прямых выборов", "Генеральный прокурор"], answer: 1 },
+      { q: "Какой акт является основой деятельности Правительства наряду с Конституцией и законами?", options: ["Только решения политических партий", "Конституционные законы и иные нормативные правовые акты", "Только распоряжения акимов", "Международные рекомендации без правового закрепления", "Решения общественных организаций"], answer: 1 },
+      { q: "Какой орган относится к системе исполнительной власти на местном уровне?", options: ["Местный суд", "Акимат", "Конституционный Суд", "Курултай", "Центральная избирательная комиссия"], answer: 1 },
+      { q: "Какая ветвь государственной власти осуществляет правосудие?", options: ["Исполнительная", "Законодательная", "Судебная", "Политическая", "Муниципальная"], answer: 2 },
+      { q: "Какой орган является высшим судебным органом по гражданским, уголовным и иным делам, подсудным судам?", options: ["Конституционный Суд", "Верховный Суд", "Генеральная прокуратура", "Министерство юстиции", "Курултай"], answer: 1 },
+      { q: "Какой орган осуществляет конституционный контроль в Республике Казахстан?", options: ["Верховный Суд", "Конституционный Суд", "Правительство", "Генеральная прокуратура", "Центральная избирательная комиссия"], answer: 1 },
+      { q: "Какова основная задача Конституционного Суда?", options: ["Управление экономикой страны", "Проверка соответствия нормативных правовых актов Конституции", "Назначение депутатов", "Руководство министерствами", "Проведение парламентских выборов"], answer: 1 },
+      { q: "Из скольких членов состоит Конституционный Суд согласно Конституции 2026 года?", options: ["Из 7", "Из 9", "Из 10", "Из 11", "Из 15"], answer: 3 },
+      { q: "Какой срок полномочий судей Конституционного Суда?", options: ["4 года", "5 лет", "6 лет", "8 лет", "10 лет"], answer: 3 },
+      { q: "Какое право имеет гражданин в отношении Конституционного Суда?", options: ["Назначать судей Конституционного Суда", "Обращаться в Конституционный Суд по вопросам, затрагивающим его конституционные права и свободы, в установленном порядке", "Самостоятельно отменять законы", "Назначать председателя Конституционного Суда", "Принимать постановления Конституционного Суда"], answer: 1 },
+      { q: "Какой принцип означает независимость судей при осуществлении правосудия?", options: ["Подчинение политическим партиям", "Подчинение только Конституции и закону", "Подчинение местным акимам", "Подчинение общественным организациям", "Подчинение коммерческим структурам"], answer: 1 },
+      { q: "Кто возглавляет местный исполнительный орган?", options: ["Депутат Курултая", "Аким", "Судья", "Министр", "Прокурор"], answer: 1 },
+      { q: "Какой орган представляет интересы населения соответствующей административно-территориальной единицы и выражает его волю?", options: ["Акимат", "Маслихат", "Верховный Суд", "Конституционный Суд", "Министерство юстиции"], answer: 1 },
+      { q: "Какой способ предусмотрен Конституцией для внесения изменений и дополнений в Конституцию?", options: ["Только приказом Правительства", "Всенародным референдумом при соблюдении конституционных требований", "Решением любого акима", "Постановлением Верховного Суда", "Решением отдельной политической партии"], answer: 1 },
+      { q: "Когда отмечается День Конституции Республики Казахстан согласно новой Конституции?", options: ["16 декабря", "25 октября", "1 июля", "15 марта", "30 августа"], answer: 3 }
+    ];
+
+    const AVATARS = [
+      { icon: "🎓", label: "Студент" },
+      { icon: "🦁", label: "Лев" },
+      { icon: "🦅", label: "Беркут" },
+      { icon: "🐺", label: "Волк" },
+      { icon: "🦊", label: "Лиса" },
+      { icon: "🐯", label: "Тигр" },
+      { icon: "🐼", label: "Панда" },
+      { icon: "🦉", label: "Сова" },
+      { icon: "🚀", label: "Ракета" },
+      { icon: "👑", label: "Корона" }
+    ];
+    const QUESTION_TIME_SEC = 10;
+    const MIN_PLAYERS_TO_START = 20;
+    const NEXT_QUESTION_DELAY_MS = 1000; // 1 секунда показа правильного ответа перед переходом
+    const HOST_SECRET_CODE = "010203";
+    const ROOM_STORAGE_KEY = "kz_const_quiz_room_v1";
+
+    // Облачная синхронизация в реальном времени между всеми телефонами и ноутбуком
+    let db = null;
+    let auth = null;
+    let cloudUser = null;
+    let isCloudReady = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "kz-constitution-quiz-shared";
+
+    let roomChannel = null;
+    try {
+      if ("BroadcastChannel" in window) {
+        roomChannel = new BroadcastChannel("kz_const_quiz_channel_v1");
+      }
+    } catch (_) {}
+
+    let leaderboard = [];
+    let lobbyPlayers = [];
+    let gameStartedFlag = false;
+    let questionLimit = 100;
+    let currentPlayer = null;
+    let selectedAvatar = "🎓";
+    let currentIndex = 0;
+    let timeLeft = QUESTION_TIME_SEC;
+    let timerInterval = null;
+    let nextQuestionTimeout = null;
+    let selectedOptionIndex = null;
+    let isRoundRevealed = false;
+    let isHostUnlocked = false;
+    let lobbyPollInterval = null;
+
+    async function initCloudSync() {
+      const badge = document.getElementById("cloudSyncBadge");
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          throw new Error("Local mode");
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+
+        if (!cloudUser) return;
+        isCloudReady = true;
+        if (badge) {
+          badge.textContent = "🌐 Общая комната онлайн";
+          badge.style.background = "#dcfce7";
+          badge.style.color = "#15803d";
+        }
+
+        // 1. Подписка на состояние комнаты (старт игры, лимит вопросов)
+        const roomDocRef = doc(db, "artifacts", appId, "public", "data", "quiz_meta", "main_room");
+        onSnapshot(
+          roomDocRef,
+          (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            const prevStarted = gameStartedFlag;
+            if (typeof data.questionLimit === "number") {
+              questionLimit = data.questionLimit;
+              const sel = document.getElementById("hostQuestionLimit");
+              const lbl = document.getElementById("hostActiveCountLabel");
+              if (sel) sel.value = String(questionLimit);
+              if (lbl) lbl.textContent = String(questionLimit);
+            }
+            if (typeof data.gameStartedFlag === "boolean") {
+              gameStartedFlag = data.gameStartedFlag;
+            }
+            if (!prevStarted && gameStartedFlag && currentPlayer && !document.getElementById("screenLobby").classList.contains("hidden")) {
+              launchPlayerIntoQuiz();
+            }
+          },
+          () => {}
+        );
+
+        // 2. Подписка на всех участников в зале ожидания
+        const lobbyColRef = collection(db, "artifacts", appId, "public", "data", "quiz_lobby");
+        onSnapshot(
+          lobbyColRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => list.push(d.data()));
+            list.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+            lobbyPlayers = list;
+            renderLobbyUI();
+          },
+          () => {}
+        );
+
+        // 3. Подписка на общий рейтинг и Топ-5 в реальном времени
+        const scoresColRef = collection(db, "artifacts", appId, "public", "data", "quiz_scores");
+        onSnapshot(
+          scoresColRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => list.push(d.data()));
+            leaderboard = list;
+            renderHostLeaderboard();
+            if (!document.getElementById("screenResult").classList.contains("hidden")) {
+              renderLeaderboardInto(document.getElementById("top5List"), 5);
+            }
+          },
+          () => {}
+        );
+      } catch (_) {
+        isCloudReady = false;
+        if (badge) {
+          badge.textContent = "📱 Локальный режим";
+          badge.style.background = "#fef3c7";
+          badge.style.color = "#b45309";
+        }
+      }
+    }
+
+    async function syncCloudMeta() {
+      if (!isCloudReady || !db || !cloudUser) return;
+      try {
+        await setDoc(
+          doc(db, "artifacts", appId, "public", "data", "quiz_meta", "main_room"),
+          {
+            gameStartedFlag,
+            questionLimit,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      } catch (_) {}
+    }
+
+    async function syncCloudLobbyPlayer(playerObj, remove = false) {
+      if (!isCloudReady || !db || !cloudUser || !playerObj) return;
+      try {
+        const ref = doc(db, "artifacts", appId, "public", "data", "quiz_lobby", playerObj.id);
+        if (remove) {
+          await deleteDoc(ref);
+        } else {
+          await setDoc(ref, playerObj);
+        }
+      } catch (_) {}
+    }
+
+    async function syncCloudScore(playerObj) {
+      if (!isCloudReady || !db || !cloudUser || !playerObj) return;
+      try {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "quiz_scores", playerObj.id), { ...playerObj });
+      } catch (_) {}
+    }
+
+    function loadRoomState() {
+      if (isCloudReady) return;
+      try {
+        const raw = localStorage.getItem(ROOM_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.lobbyPlayers)) lobbyPlayers = parsed.lobbyPlayers;
+        if (Array.isArray(parsed.leaderboard)) leaderboard = parsed.leaderboard;
+        if (typeof parsed.questionLimit === "number") questionLimit = parsed.questionLimit;
+        if (typeof parsed.gameStartedFlag === "boolean") gameStartedFlag = parsed.gameStartedFlag;
+      } catch (_) {}
+    }
+
+    function saveRoomState(broadcast = true) {
+      try {
+        localStorage.setItem(
+          ROOM_STORAGE_KEY,
+          JSON.stringify({
+            lobbyPlayers,
+            leaderboard,
+            questionLimit,
+            gameStartedFlag,
+            updatedAt: Date.now()
+          })
+        );
+      } catch (_) {}
+      if (broadcast && roomChannel) {
+        try {
+          roomChannel.postMessage({ type: "STATE_UPDATED" });
+        } catch (_) {}
+      }
+    }
+
+    function syncFromStorage() {
+      if (isCloudReady) return;
+      const prevStarted = gameStartedFlag;
+      loadRoomState();
+      renderLobbyUI();
+      renderHostLeaderboard();
+      // Если ведущий нажал «Начать игру», все ожидающие в лобби автоматически переходят к 1-му вопросу
+      if (!prevStarted && gameStartedFlag && currentPlayer && !document.getElementById("screenLobby").classList.contains("hidden")) {
+        launchPlayerIntoQuiz();
+      }
+    }
+
+    if (roomChannel) {
+      roomChannel.onmessage = () => syncFromStorage();
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === ROOM_STORAGE_KEY) syncFromStorage();
+    });
+
+    // Прямой выбор одной из 10 аватарок и обновление предпросмотра
+    window.selectAvatar = function selectAvatar(icon, btnEl) {
+      selectedAvatar = icon;
+      document.querySelectorAll(".avatar-btn").forEach((b) => b.classList.remove("selected"));
+      if (btnEl) {
+        btnEl.classList.add("selected");
+      }
+      const previewIcon = document.getElementById("previewAvatarIcon");
+      if (previewIcon) {
+        previewIcon.textContent = selectedAvatar;
+      }
+    };
+      const lobbyEntry = {
+        id: playerId,
+        name,
+        avatar: selectedAvatar,
+        joinedAt: Date.now()
+      };
+      if (!isCloudReady) {
+        lobbyPlayers.push(lobbyEntry);
+      }
+      saveRoomState(true);
+      syncCloudLobbyPlayer(lobbyEntry, false);
+
+      document.getElementById("lobbyPlayerGreeting").textContent = `${selectedAvatar} ${name}, вы в лобби!`;
+      renderLobbyUI();
+      showScreen("screenLobby");
+
+      clearInterval(lobbyPollInterval);
+      lobbyPollInterval = setInterval(syncFromStorage, 1000);
+    }
+
+    function updateTimerUI() {
+      const pill = document.getElementById("timerPill");
+      const bar = document.getElementById("timerBar");
+      if (pill) {
+        pill.textContent = `⏱ ${timeLeft} сек`;
+        pill.className = "timer-pill" + (timeLeft <= 3 ? " danger" : timeLeft <= 5 ? " warning" : "");
+      }
+      if (bar) {
+        bar.style.width = `${Math.max(0, (timeLeft / QUESTION_TIME_SEC) * 100)}%`;
+      }
+    }
+
+    window.selectOption = function selectOption(idx) {
+      if (isRoundRevealed) return;
+      selectedOptionIndex = idx;
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+      buttons.forEach((b, i) => {
+        b.classList.toggle("selected-wait", i === idx);
+        b.classList.toggle("soft-dimmed", i !== idx);
+      });
+      const feedback = document.getElementById("feedbackBanner");
+      feedback.className = "feedback-banner waiting";
+      feedback.classList.remove("hidden");
+      feedback.innerHTML = `<span>✔ Выбран вариант <strong>${LETTERS[idx]}</strong> (можно поменять до конца таймера)</span>`;
+    };
+
+    function loadQuestion() {
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+      isRoundRevealed = false;
+      selectedOptionIndex = null;
+      timeLeft = QUESTION_TIME_SEC;
+
+      const qObj = QUESTIONS[currentIndex];
+      document.getElementById("quizCounter").textContent = `Вопрос ${currentIndex + 1} из ${currentPlayer.total}`;
+      document.getElementById("questionText").textContent = `${currentIndex + 1}. ${qObj.q}`;
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = qObj.options
+        .map(
+          (opt, idx) => `
+          <button type="button" class="option-btn" onclick="selectOption(${idx})">
+            <span class="option-letter">${LETTERS[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      const feedback = document.getElementById("feedbackBanner");
+      feedback.classList.add("hidden");
+      updateTimerUI();
+      updateHostLiveStatus();
+
+      timerInterval = setInterval(() => {
+        timeLeft -= 1;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          revealRoundResult();
+        }
+      }, 1000);
+    }
+
+    function hostSkipCurrentQuestion() {
+      if (!currentPlayer) return;
+      clearInterval(timerInterval);
+      if (!isRoundRevealed) {
+        revealRoundResult();
+      } else {
+        clearTimeout(nextQuestionTimeout);
+        currentIndex += 1;
+        if (currentIndex < currentPlayer.total) {
+          loadQuestion();
+        } else {
+          finishQuiz();
+        }
+      }
+    }
+
+    function hostFinishQuizEarly() {
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+      finishQuiz();
+      showToast("Ведущий завершил тест досрочно");
+    }
+
+    function revealRoundResult() {
+      if (isRoundRevealed) return;
+      isRoundRevealed = true;
+      const qObj = QUESTIONS[currentIndex];
+      const correctIdx = qObj.answer;
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        b.classList.remove("selected-wait", "dimmed", "soft-dimmed");
+        if (idx === correctIdx) {
+          b.classList.add("correct");
+        } else if (selectedOptionIndex === idx && idx !== correctIdx) {
+          b.classList.add("wrong");
+        } else {
+          b.classList.add("dimmed");
+        }
+      });
+
+      const feedback = document.getElementById("feedbackBanner");
+      if (selectedOptionIndex === null) {
+        feedback.className = "feedback-banner timeout";
+        feedback.innerHTML = `<span>⌛ Время вышло! Вы ничего не выбрали (0 б.). Правильный ответ: ${LETTERS[correctIdx]}</span>`;
+      } else if (selectedOptionIndex === correctIdx) {
+        currentPlayer.score += 100;
+        currentPlayer.correct += 1;
+        document.getElementById("hdrScore").textContent = `${currentPlayer.score} б.`;
+        feedback.className = "feedback-banner ok";
+        feedback.innerHTML = `<span>✅ Верно! +100 баллов. Следующий вопрос через 1 сек...</span>`;
+      } else {
+        feedback.className = "feedback-banner fail";
+        feedback.innerHTML = `<span>❌ Неверно (0 б.). Правильный ответ: ${LETTERS[correctIdx]}</span>`;
+      }
+
+      nextQuestionTimeout = setTimeout(() => {
+        currentIndex += 1;
+        if (currentIndex < currentPlayer.total) {
+          loadQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, NEXT_QUESTION_DELAY_MS);
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+      clearInterval(lobbyPollInterval);
+      loadRoomState();
+      if (!isCloudReady) {
+        leaderboard.push({ ...currentPlayer });
+      }
+      saveRoomState(true);
+      syncCloudScore(currentPlayer);
+      renderHostLeaderboard();
+
+      document.getElementById("resultPlayerTitle").textContent = `${currentPlayer.avatar} ${currentPlayer.name}`;
+      document.getElementById("resultScoreVal").textContent = `${currentPlayer.score} баллов`;
+      document.getElementById("resultAccuracy").textContent = `Правильных ответов: ${currentPlayer.correct} из ${currentPlayer.total}`;
+
+      renderLeaderboardInto(document.getElementById("top5List"), 5);
+      showScreen("screenResult");
+    }
+
+    function renderAnswerKey() {
+      const box = document.getElementById("hostAnswerKeyBlock");
+      if (!box) return;
+      box.innerHTML = QUESTIONS.map(
+        (item, i) => `
+          <div class="answer-key-row">
+            <strong>${i + 1}.</strong> ${escapeHtml(item.q)}<br/>
+            <span style="color:var(--success);font-weight:700;">Ответ: ${LETTERS[item.answer]}) ${escapeHtml(item.options[item.answer])}</span>
+          </div>
+        `
+      ).join("");
+    }
+
+    // Привязка обработчиков событий
+    document.getElementById("playerNameInput").addEventListener("input", updatePreviewCard);
+    document.getElementById("btnStartPlayer").addEventListener("click", startPlayerQuiz);
+    document.getElementById("btnLeaveLobby").addEventListener("click", () => {
+      clearInterval(lobbyPollInterval);
+      if (currentPlayer) {
+        const leavingPlayer = currentPlayer;
+        loadRoomState();
+        lobbyPlayers = lobbyPlayers.filter((p) => p.id !== leavingPlayer.id);
+        saveRoomState(true);
+        syncCloudLobbyPlayer(leavingPlayer, true);
+        currentPlayer = null;
+      }
+      showScreen("screenStart");
+    });
+    document.getElementById("btnPlayAgain").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      clearTimeout(nextQuestionTimeout);
+      clearInterval(lobbyPollInterval);
+      document.getElementById("hdrScore").classList.add("hidden");
+      document.getElementById("playerNameInput").value = "";
+      currentPlayer = null;
+      updatePreviewCard();
+      showScreen("screenStart");
+    });
+
+    // Вход в панель ведущего по коду 010203
+    document.getElementById("btnOpenHost").addEventListener("click", () => {
+      if (isHostUnlocked) {
+        updateHostLiveStatus();
+        renderHostLeaderboard();
+        showScreen("screenHost");
+        return;
+      }
+      const codeInput = document.getElementById("hostCodeInput");
+      codeInput.value = "";
+      document.getElementById("hostAuthModal").classList.remove("hidden");
+      setTimeout(() => codeInput.focus(), 50);
+    });
+
+    function updateHostLiveStatus() {
+      const statusEl = document.getElementById("hostLiveRoundStatus");
+      if (!statusEl) return;
+      if (currentPlayer) {
+        statusEl.textContent = `Игрок ${currentPlayer.avatar} ${currentPlayer.name} — вопрос ${currentIndex + 1} из ${currentPlayer.total}`;
+      } else {
+        statusEl.textContent = "Сейчас активного раунда нет";
+      }
+    }
+
+    document.getElementById("btnCancelHostAuth").addEventListener("click", () => {
+      document.getElementById("hostAuthModal").classList.add("hidden");
+    });
+
+    function verifyHostCode() {
+      const codeInput = document.getElementById("hostCodeInput");
+      const val = codeInput ? codeInput.value.trim() : "";
+      if (val === HOST_SECRET_CODE) {
+        isHostUnlocked = true;
+        document.getElementById("hostAuthModal").classList.add("hidden");
+        updateHostLiveStatus();
+        renderHostLeaderboard();
+        showScreen("screenHost");
+        showToast("Вход в панель ведущего выполнен");
+      } else {
+        showToast("Неверный код доступа ведущего!");
+        if (codeInput) {
+          codeInput.value = "";
+          codeInput.focus();
+        }
+      }
+    }
+
+    document.getElementById("btnHostLaunchGame").addEventListener("click", () => {
+      loadRoomState();
+      gameStartedFlag = true;
+      saveRoomState(true);
+      syncCloudMeta();
+      showToast(`Игра запущена! Участников в лобби: ${lobbyPlayers.length}`);
+      if (currentPlayer) {
+        launchPlayerIntoQuiz();
+      }
+    });
+
+    document.getElementById("btnCopyShareLink").addEventListener("click", () => {
+      const shareUrl = window.location.href;
+      if (shareUrl.startsWith("file://")) {
+        showToast("Выложите файл на tiiny.host или Netlify Drop, чтобы получить общую ссылку!");
+        return;
+      }
+      const tempInput = document.createElement("input");
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ссылка скопирована! Отправьте её участникам в чат");
+      } catch (_) {
+        showToast("Скопируйте адрес из строки браузера");
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    document.getElementById("btnHostSkipTimer").addEventListener("click", () => {
+      if (!currentPlayer) {
+        showToast("Сейчас активного вопроса нет");
+        return;
+      }
+      showScreen("screenQuiz");
+      hostSkipCurrentQuestion();
+    });
+
+    document.getElementById("btnHostFinishNow").addEventListener("click", () => {
+      if (!currentPlayer) {
+        showToast("Сейчас активного теста нет");
+        return;
+      }
+      hostFinishQuizEarly();
+    });
+
+    document.getElementById("btnConfirmHostAuth").addEventListener("click", verifyHostCode);
+    document.getElementById("hostCodeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyHostCode();
+    });
+
+    document.getElementById("hostQuestionLimit").addEventListener("change", (e) => {
+      questionLimit = Number(e.target.value) || 100;
+      document.getElementById("hostActiveCountLabel").textContent = String(questionLimit);
+      saveRoomState(true);
+      syncCloudMeta();
+      showToast(`Установлено вопросов в тесте: ${questionLimit}`);
+    });
+
+    document.getElementById("btnHostToggleAnswers").addEventListener("click", () => {
+    document.getElementById("btnHostResetScores").addEventListener("click", async () => {
+      const oldLobby = [...lobbyPlayers];
+      const oldScores = [...leaderboard];
+      leaderboard = [];
+      lobbyPlayers = [];
+      gameStartedFlag = false;
+      saveRoomState(true);
+      await syncCloudMeta();
+      for (const p of oldLobby) {
+        await syncCloudLobbyPlayer(p, true);
+      }
+      if (isCloudReady && db && cloudUser) {
+        for (const s of oldScores) {
+          try {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "quiz_scores", s.id));
+          } catch (_) {}
+        }
+      }
+      renderHostLeaderboard();
+      showToast("Лобби и таблица результатов очищены");
+    });
+
+    document.getElementById("btnCloseHost").addEventListener("click", () => {
+      if (currentPlayer && !gameStartedFlag) {
+        showScreen("screenLobby");
+      } else if (currentPlayer && currentIndex < currentPlayer.total && document.getElementById("screenResult").classList.contains("hidden")) {
+        showScreen("screenQuiz");
+      } else {
+        showScreen("screenStart");
+      }
+    });
+
+    // Мгновенная инициализация после загрузки скрипта
+    loadRoomState();
+    updatePreviewCard();
+    renderHostLeaderboard();
+    initCloudSync();
+  </script>
+</body>
+</html>
